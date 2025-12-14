@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passaporte Italiano - Aula 9</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fcfcfc;
+      color: #333;
+      line-height: 1.7;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Lora', serif;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      padding: 15px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #008C45 0%, #F4F5F0 50%, #CD212A 100%);
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    h2 {
+      color: #005a2c; /* Verde escuro */
+      border-bottom: 2px solid #CD212A; /* Vermelho */
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #b21b22; /* Vermelho escuro */
+    }
+    code {
+      background: #eef8f2;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.95em;
+      border: 1px solid #d0e8d9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 1em;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #008C45; /* Verde */
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+    
+    /* Estilo do Botão de Áudio */
+    .audio-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      color: #CD212A;
+      vertical-align: middle;
+      transition: transform 0.2s, color 0.2s;
+      padding: 0 5px;
+    }
+    .audio-btn:hover {
+        transform: scale(1.2);
+        color: #008C45;
+    }
+    .audio-btn:active {
+        transform: scale(0.9);
+    }
+
+    .nota-gramatical, .nota-dica, .bloco-cultural {
+      background: #fdfbeA;
+      border-left: 5px solid #008C45; /* Verde */
+      padding: 15px 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .nota-dica { border-left-color: #CD212A; background: #fff0f1; }
+    .bloco-cultural { border-left-color: #005a2c; background: #eef8f2; }
+    
+    .secao-exercicios {
+      background-color: #f4f9ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      border: 1px solid #d1e3ff;
+    }
+    .exercise-list li { margin-bottom: 15px; }
+    
+    .gabarito-oculto {
+      background-color: #b21b22;
+      color: #b21b22;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-weight: bold;
+      transition: color 0.3s, background-color 0.3s;
+      cursor: pointer;
+      border: 1px dashed #b21b22;
+      user-select: none;
+    }
+    .gabarito-oculto:hover {
+      background-color: #fff0f1;
+      color: #b21b22;
+    }
+    .pronuncia-guia {
+        font-style: italic;
+        color: #555;
+        font-size: 0.9em;
+    }
+    .ipa {
+        font-family: 'Courier New', Courier, monospace;
+        color: #444;
+        font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Script de Áudio (SpeechSynthesis) -->
+<script>
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'it-IT';
+        utterance.rate = 0.9; 
+        utterance.pitch = 1;
+        const voices = window.speechSynthesis.getVoices();
+        const italianVoice = voices.find(voice => voice.lang.includes('it'));
+        if (italianVoice) {
+            utterance.voice = italianVoice;
+        }
+        window.speechSynthesis.speak(utterance);
+    }
+</script>
+
+<h1>📘 Aula 9: Andando pela Cidade 🇮🇹<br>(Andando per la Città)</h1>
+
+<!-- Introdução -->
+<h2>1. Introdução</h2>
+<p><em>Ciao!</em> Na aula de hoje, vamos calçar sapatos confortáveis e explorar a cidade. Saber como se locomover é uma das habilidades mais importantes para se sentir independente e confiante na Itália. O tema de hoje são os <strong>meios de locomoção</strong> (<em>i mezzi di trasporto</em>). Para isso, vamos aprender a usar corretamente dois verbos de movimento fundamentais: <strong>andare</strong> (ir) e <strong>venire</strong> (vir). Além disso, vamos aprofundar nosso conhecimento sobre as <strong>preposições simples (a, in, da)</strong>, que são essenciais para indicar para onde vamos e de onde viemos. Ao final desta aula, você será capaz de planejar seus deslocamentos e convidar pessoas para te acompanhar. <em>Siamo pronti a partire?</em> (Estamos prontos para partir?)</p>
+
+<!-- Vocabulário -->
+<h2>2. Vocabulário-chave: Meios de Transporte</h2>
+<table>
+  <tr>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+  </tr>
+  <tr>
+    <td><strong>Il mezzo di trasporto</strong> <button class="audio-btn" onclick="speak('Il mezzo di trasporto')">🔊</button></td>
+    <td>O meio de transporte<br><span class="ipa">/il ˈmɛd.dzo di traˈspɔr.to/</span><br><span class="pronuncia-guia">(Il MÉ-dzo di tras-PÓR-to)</span></td>
+    <td><strong>A piedi</strong> <button class="audio-btn" onclick="speak('A piedi')">🔊</button></td>
+    <td>A pé<br><span class="ipa">/a ˈpjɛ.di/</span><br><span class="pronuncia-guia">(A PIÉ-di)</span></td>
+  </tr>
+  <tr>
+    <td><strong>La macchina</strong> <button class="audio-btn" onclick="speak('La macchina')">🔊</button></td>
+    <td>O carro<br><span class="ipa">/la ˈmak.ki.na/</span><br><span class="pronuncia-guia">(La MÁK-ki-na)</span></td>
+    <td><strong>Il treno</strong> <button class="audio-btn" onclick="speak('Il treno')">🔊</button></td>
+    <td>O trem<br><span class="ipa">/il ˈtrɛ.no/</span><br><span class="pronuncia-guia">(Il TRÉ-no)</span></td>
+  </tr>
+  <tr>
+    <td><strong>L'autobus</strong> <button class="audio-btn" onclick="speak('L\'autobus')">🔊</button></td>
+    <td>O ônibus<br><span class="ipa">/ˈlau.to.bus/</span><br><span class="pronuncia-guia">(LÁU-to-bus)</span></td>
+    <td><strong>La stazione</strong> <button class="audio-btn" onclick="speak('La stazione')">🔊</button></td>
+    <td>A estação<br><span class="ipa">/la statˈtsjo.ne/</span><br><span class="pronuncia-guia">(La sta-TSIÔ-ne)</span></td>
+  </tr>
+    <tr>
+    <td><strong>La metropolitana</strong> <button class="audio-btn" onclick="speak('La metropolitana')">🔊</button></td>
+    <td>O metrô<br><span class="ipa">/la me.tro.po.liˈta.na/</span><br><span class="pronuncia-guia">(La me-tro-po-li-TÁ-na)</span></td>
+    <td><strong>L'aeroporto</strong> <button class="audio-btn" onclick="speak('L\'aeroporto')">🔊</button></td>
+    <td>O aeroporto<br><span class="ipa">/la.e.roˈpɔr.to/</span><br><span class="pronuncia-guia">(La-e-ro-PÓR-to)</span></td>
+  </tr>
+  <tr>
+    <td><strong>La bicicletta (bici)</strong> <button class="audio-btn" onclick="speak('La bicicletta')">🔊</button></td>
+    <td>A bicicleta (bike)<br><span class="ipa">/la bi.tʃiˈklet.ta/</span><br><span class="pronuncia-guia">(La bi-tchi-CLÉT-ta)</span></td>
+    <td><strong>La fermata</strong> <button class="audio-btn" onclick="speak('La fermata')">🔊</button></td>
+    <td>A parada (de ônibus)<br><span class="ipa">/la ferˈma.ta/</span><br><span class="pronuncia-guia">(La fer-MÁ-ta)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Il motorino</strong> <button class="audio-btn" onclick="speak('Il motorino')">🔊</button></td>
+    <td>A scooter<br><span class="ipa">/il mo.toˈri.no/</span><br><span class="pronuncia-guia">(Il mo-to-RÍ-no)</span></td>
+    <td><strong>Il biglietto</strong> <button class="audio-btn" onclick="speak('Il biglietto')">🔊</button></td>
+    <td>O bilhete, a passagem<br><span class="ipa">/il biʎˈʎet.to/</span><br><span class="pronuncia-guia">(Il bi-LHÉT-to)</span></td>
+  </tr>
+   <tr>
+    <td><strong>L'aereo</strong> <button class="audio-btn" onclick="speak('L\'aereo')">🔊</button></td>
+    <td>O avião<br><span class="ipa">/laˈɛ.re.o/</span><br><span class="pronuncia-guia">(La-É-re-o)</span></td>
+    <td><strong>L'abbonamento</strong> <button class="audio-btn" onclick="speak('L\'abbonamento')">🔊</button></td>
+    <td>O passe (mensal, etc.)<br><span class="ipa">/lab.bo.naˈmen.to/</span><br><span class="pronuncia-guia">(Lab-bo-na-MÊN-to)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Il taxi</strong> <button class="audio-btn" onclick="speak('Il taxi')">🔊</button></td>
+    <td>O táxi<br><span class="ipa">/il ˈtaksi/</span><br><span class="pronuncia-guia">(Il TÁK-si)</span></td>
+    <td><strong>Il binario</strong> <button class="audio-btn" onclick="speak('Il binario')">🔊</button></td>
+    <td>A plataforma (de trem)<br><span class="ipa">/il biˈna.rjo/</span><br><span class="pronuncia-guia">(Il bi-NÁ-rio)</span></td>
+  </tr>
+    <tr>
+    <td><strong>Il tram</strong> <button class="audio-btn" onclick="speak('Il tram')">🔊</button></td>
+    <td>O bonde elétrico<br><span class="ipa">/il ˈtram/</span><br><span class="pronuncia-guia">(Il tram)</span></td>
+    <td><strong>Il viaggio</strong> <button class="audio-btn" onclick="speak('Il viaggio')">🔊</button></td>
+    <td>A viagem<br><span class="ipa">/il ˈvjad.dʒo/</span><br><span class="pronuncia-guia">(Il VIÁ-djo)</span></td>
+  </tr>
+    <tr>
+    <td><strong>La nave / Il traghetto</strong> <button class="audio-btn" onclick="speak('La nave, Il traghetto')">🔊</button></td>
+    <td>O navio / A balsa<br><span class="ipa">/la ˈna.ve/, /il traˈɡet.to/</span><br><span class="pronuncia-guia">(La NÁ-ve / Il tra-GUÉT-to)</span></td>
+    <td><strong>Partire</strong> <button class="audio-btn" onclick="speak('Partire')">🔊</button></td>
+    <td>Partir<br><span class="ipa">/parˈti.re/</span><br><span class="pronuncia-guia">(Par-TÍ-re)</span></td>
+  </tr>
+</table>
+
+<!-- Gramática Essencial -->
+<h2>3. Gramática Essencial</h2>
+<div class="nota-gramatical">
+  <h4>💡 Verbos de Movimento: ANDARE (ir) vs VENIRE (vir)</h4>
+  <p>A escolha entre <em>andare</em> e <em>venire</em> depende da perspectiva e da localização de quem fala e de quem ouve. Ambos são irregulares e muito importantes.</p>
+  <ul>
+      <li>Use <strong>ANDARE</strong> para indicar movimento <strong>para um lugar onde nem você (falante) nem seu interlocutor estão</strong>. É um movimento de afastamento de ambos.</li>
+      <li>Use <strong>VENIRE</strong> para indicar movimento <strong>em direção ao lugar onde o falante está</strong> OU <strong>em direção ao lugar onde o interlocutor está</strong>. É um movimento de aproximação a um dos dois.</li>
+  </ul>
+  
+  <h4>Conjugação (Presente)</h4>
+   <table>
+    <tr><th>Pessoa</th><th>ANDARE (Ir) + Áudio</th><th>VENIRE (Vir) + Áudio</th></tr>
+    <tr><td>Io</td><td><strong>vado</strong> <button class="audio-btn" onclick="speak('vado')">🔊</button></td><td><strong>vengo</strong> <button class="audio-btn" onclick="speak('vengo')">🔊</button></td></tr>
+    <tr><td>Tu</td><td><strong>vai</strong> <button class="audio-btn" onclick="speak('vai')">🔊</button></td><td><strong>vieni</strong> <button class="audio-btn" onclick="speak('vieni')">🔊</button></td></tr>
+    <tr><td>Lui/Lei</td><td><strong>va</strong> <button class="audio-btn" onclick="speak('va')">🔊</button></td><td><strong>viene</strong> <button class="audio-btn" onclick="speak('viene')">🔊</button></td></tr>
+    <tr><td>Noi</td><td><strong>andiamo</strong> <button class="audio-btn" onclick="speak('andiamo')">🔊</button></td><td><strong>veniamo</strong> <button class="audio-btn" onclick="speak('veniamo')">🔊</button></td></tr>
+    <tr><td>Voi</td><td><strong>andate</strong> <button class="audio-btn" onclick="speak('andate')">🔊</button></td><td><strong>venite</strong> <button class="audio-btn" onclick="speak('venite')">🔊</button></td></tr>
+    <tr><td>Loro</td><td><strong>vanno</strong> <button class="audio-btn" onclick="speak('vanno')">🔊</button></td><td><strong>vengono</strong> <button class="audio-btn" onclick="speak('vengono')">🔊</button></td></tr>
+  </table>
+</div>
+
+<div class="nota-gramatical">
+    <h4>💡 As Preposições Simples de Lugar e Movimento (A, IN, DA)</h4>
+    <p>Estas preposições são a base para falar sobre onde você está e para onde vai. As regras gerais são:</p>
+    <table>
+        <tr><th>Preposição</th><th>Uso Principal</th><th>Exemplos + Áudio</th></tr>
+        <tr>
+            <td rowspan="2"><strong>A</strong></td>
+            <td>Com nomes de <strong>cidades</strong> e <strong>ilhas pequenas</strong>.</td>
+            <td>Vado <strong>a Roma</strong>. <button class="audio-btn" onclick="speak('Vado a Roma.')">🔊</button><br>Abito <strong>a Capri</strong>. <button class="audio-btn" onclick="speak('Abito a Capri.')">🔊</button></td>
+        </tr>
+        <tr>
+            <td>Com alguns lugares genéricos (<em>casa, scuola, teatro, letto</em>).</td>
+            <td>Stasera sto <strong>a casa</strong>. <button class="audio-btn" onclick="speak('Stasera sto a casa.')">🔊</button></td>
+        </tr>
+        <tr>
+            <td rowspan="3"><strong>IN</strong></td>
+            <td>Com nomes de <strong>países, continentes, regiões, ilhas grandes</strong>.</td>
+            <td>Vado <strong>in Italia</strong>. <button class="audio-btn" onclick="speak('Vado in Italia.')">🔊</button><br>Sono <strong>in Toscana</strong>. <button class="audio-btn" onclick="speak('Sono in Toscana.')">🔊</button></td>
+        </tr>
+         <tr>
+            <td>Com alguns lugares genéricos terminados em <strong>-ia</strong> (<em>pizzer<strong>ia</strong>, gelater<strong>ia</strong>, maceller<strong>ia</strong></em>) e <strong>-teca</strong> (<em>biblio<strong>teca</strong>, disco<strong>teca</strong></em>).</td>
+            <td>Andiamo <strong>in pizzeria</strong>. <button class="audio-btn" onclick="speak('Andiamo in pizzeria.')">🔊</button></td>
+        </tr>
+        <tr>
+            <td>Com <strong>meios de transporte</strong> de forma genérica.</td>
+            <td>Vado <strong>in macchina</strong>, <strong>in treno</strong>, <strong>in aereo</strong>. <button class="audio-btn" onclick="speak('Vado in macchina, in treno, in aereo.')">🔊</button></td>
+        </tr>
+        <tr>
+            <td rowspan="2"><strong>DA</strong></td>
+            <td>Para indicar <strong>origem</strong> (de onde você vem).</td>
+            <td>Vengo <strong>da San Paolo</strong>. <button class="audio-btn" onclick="speak('Vengo da San Paolo.')">🔊</button></td>
+        </tr>
+        <tr>
+            <td>Para ir <strong>à casa ou ao local de trabalho de uma pessoa</strong> (nome ou profissão).</td>
+            <td>Vado <strong>da Maria</strong>. <button class="audio-btn" onclick="speak('Vado da Maria.')">🔊</button><br>Vado <strong>dal medico</strong>. <button class="audio-btn" onclick="speak('Vado dal medico.')">🔊</button></td>
+        </tr>
+    </table>
+</div>
+
+<!-- Frases Essenciais -->
+<h2>4. Frases Essenciais para o Dia a Dia</h2>
+<table>
+    <tr><th>Italiano + Áudio</th><th>Pronúncia (IPA / Simplificada)</th><th>Tradução</th></tr>
+    <tr><td>1. Come vai al lavoro? <button class="audio-btn" onclick="speak('Come vai al lavoro?')">🔊</button></td><td><span class="ipa">/ˈko.me ˈvai al laˈvo.ro/</span><br><span class="pronuncia-guia">(CÔ-me vái al la-VÔ-ro?)</span></td><td>Como você vai para o trabalho?</td></tr>
+    <tr><td>2. Di solito vado in autobus. <button class="audio-btn" onclick="speak('Di solito vado in autobus.')">🔊</button></td><td><span class="ipa">/di ˈsɔ.li.to ˈva.do in ˈlau.to.bus/</span><br><span class="pronuncia-guia">(Di SÓ-li-to VÁ-do in LÁU-to-bus)</span></td><td>Geralmente eu vou de ônibus.</td></tr>
+    <tr><td>3. Stasera vieni alla festa da me? <button class="audio-btn" onclick="speak('Stasera vieni alla festa da me?')">🔊</button></td><td><span class="ipa">/staˈse.ra ˈvjɛ.ni ˈal.la ˈfɛ.sta da me/</span><br><span class="pronuncia-guia">(Sta-SÊ-ra VIÊ-ni ÁL-la FÉS-ta da mé?)</span></td><td>Esta noite você vem à festa na minha casa?</td></tr>
+    <tr><td>4. Sì, vengo volentieri! <button class="audio-btn" onclick="speak('Sì, vengo volentieri!')">🔊</button></td><td><span class="ipa">/ˈsi ˈvɛŋ.ɡo vo.lenˈtjɛ.ri/</span><br><span class="pronuncia-guia">(Sì, VÊN-go vo-len-TIÉ-ri!)</span></td><td>Sim, vou com prazer!</td></tr>
+    <tr><td>5. Dove andate in vacanza quest'anno? <button class="audio-btn" onclick="speak('Dove andate in vacanza quest\'anno?')">🔊</button></td><td><span class="ipa">/ˈdo.ve anˈda.te in vaˈkan.tsa kweˈstan.no/</span><br><span class="pronuncia-guia">(DÔ-ve an-DÁ-te in va-CÁN-tsa ques-TÁN-no?)</span></td><td>Onde vocês vão de férias este ano?</td></tr>
+    <tr><td>6. Andiamo in Sicilia. <button class="audio-btn" onclick="speak('Andiamo in Sicilia.')">🔊</button></td><td><span class="ipa">/anˈdja.mo in siˈtʃi.lja/</span><br><span class="pronuncia-guia">(An-DIÁ-mo in si-TCHÍ-lia)</span></td><td>Vamos para a Sicília.</td></tr>
+    <tr><td>7. A che ora viene il treno da Milano? <button class="audio-btn" onclick="speak('A che ora viene il treno da Milano?')">🔊</button></td><td><span class="ipa">/a ke ˈo.ra ˈvjɛ.ne il ˈtrɛ.no da miˈla.no/</span><br><span class="pronuncia-guia">(A ke Ô-ra VIÊ-ne il TRÉ-no da mi-LÁ-no?)</span></td><td>A que horas chega (vem) o trem de Milão?</td></tr>
+    <tr><td>8. Il treno viene alle dieci. <button class="audio-btn" onclick="speak('Il treno viene alle dieci.')">🔊</button></td><td><span class="ipa">/il ˈtrɛ.no ˈvjɛ.ne ˈal.le ˈdjɛ.tʃi/</span><br><span class="pronuncia-guia">(Il TRÉ-no VIÊ-ne ÁL-le DIÉ-tchi)</span></td><td>O trem chega (vem) às dez.</td></tr>
+    <tr><td>9. Marco va a Londra per studiare. <button class="audio-btn" onclick="speak('Marco va a Londra per studiare.')">🔊</button></td><td><span class="ipa">/ˈmar.ko va a ˈlon.dra per stuˈdja.re/</span><br><span class="pronuncia-guia">(MÁR-co vá a LÔN-dra per stu-DIÁ-re)</span></td><td>Marco vai a Londres para estudar.</td></tr>
+    <tr><td>10. Perché non venite con noi? <button class="audio-btn" onclick="speak('Perché non venite con noi?')">🔊</button></td><td><span class="ipa">/perˈke non veˈni.te kon ˈnoi/</span><br><span class="pronuncia-guia">(Per-KÉ non ve-NÍ-te con nói?)</span></td><td>Por que vocês não vêm conosco?</td></tr>
+    <tr><td>11. I miei cugini vengono in Italia ogni estate. <button class="audio-btn" onclick="speak('I miei cugini vengono in Italia ogni estate.')">🔊</button></td><td><span class="ipa">/i ˈmjɛ.i kuˈdʒi.ni ˈvɛŋ.ɡo.no in iˈta.lja ˈoɲ.ɲi eˈsta.te/</span><br><span class="pronuncia-guia">(I miêi cu-DJÍ-ni VÊN-go-no in i-TÁ-lia Ô-nhi es-TÁ-te)</span></td><td>Meus primos vêm para a Itália todo verão.</td></tr>
+    <tr><td>12. Vado a piedi perché il supermercato è vicino. <button class="audio-btn" onclick="speak('Vado a piedi perché il supermercato è vicino.')">🔊</button></td><td><span class="ipa">/ˈva.do a ˈpjɛ.di perˈke il su.per.merˈka.to ɛ viˈtʃi.no/</span><br><span class="pronuncia-guia">(VÁ-do a PIÉ-di per-KÉ il su-per-mer-CÁ-to é vi-TCHÍ-no)</span></td><td>Vou a pé porque o supermercado é perto.</td></tr>
+    <tr><td>13. Mia nonna non va mai in aereo, ha paura. <button class="audio-btn" onclick="speak('Mia nonna non va mai in aereo, ha paura.')">🔊</button></td><td><span class="ipa">/ˈmi.a ˈnɔn.na non va ˈmai in aˈɛ.re.o a paˈu.ra/</span><br><span class="pronuncia-guia">(MÍ-a NÓN-na non vá MÁI in a-É-re-o, á pa-Ú-ra)</span></td><td>Minha avó nunca anda de avião, ela tem medo.</td></tr>
+    <tr><td>14. Venite dal Portogallo? <button class="audio-btn" onclick="speak('Venite dal Portogallo?')">🔊</button></td><td><span class="ipa">/veˈni.te dal por.toˈɡal.lo/</span><br><span class="pronuncia-guia">(Ve-NÍ-te dal por-to-GÁL-lo?)</span></td><td>Vocês vêm de Portugal?</td></tr>
+    <tr><td>15. Loro vanno sempre in vacanza in montagna. <button class="audio-btn" onclick="speak('Loro vanno sempre in vacanza in montagna.')">🔊</button></td><td><span class="ipa">/ˈlo.ro ˈvan.no ˈsɛm.pre in vaˈkan.tsa in monˈtaɲ.ɲa/</span><br><span class="pronuncia-guia">(LÔ-ro VÁN-no SÊM-pre in va-CÁN-tsa in mon-TÁ-nha)</span></td><td>Eles sempre vão de férias para a montanha.</td></tr>
+    <tr><td>16. Vai alla stazione centrale? <button class="audio-btn" onclick="speak('Vai alla stazione centrale?')">🔊</button></td><td><span class="ipa">/ˈvai ˈal.la statˈtsjo.ne tʃenˈtra.le/</span><br><span class="pronuncia-guia">(Vái ÁL-la sta-TSIÔ-ne tchen-TRÁ-le?)</span></td><td>Você vai para a estação central?</td></tr>
+    <tr><td>17. Scusi, questo autobus va in centro? <button class="audio-btn" onclick="speak('Scusi, questo autobus va in centro?')">🔊</button></td><td><span class="ipa">/ˈsku.zi ˈkwe.sto ˈlau.to.bus va in ˈtʃɛn.tro/</span><br><span class="pronuncia-guia">(SCÚ-zi, QUÊS-to LÁU-to-bus vá in TCHÊN-tro?)</span></td><td>Com licença, este ônibus vai para o centro?</td></tr>
+    <tr><td>18. Vengo a prenderti alle otto. <button class="audio-btn" onclick="speak('Vengo a prenderti alle otto.')">🔊</button></td><td><span class="ipa">/ˈvɛŋ.ɡo a ˈprɛn.der.ti ˈal.le ˈɔt.to/</span><br><span class="pronuncia-guia">(VÊN-go a PRÊN-der-ti ÁL-le ÓT-to)</span></td><td>Vou (venho) te buscar às oito.</td></tr>
+    <tr><td>19. Non vado d'accordo con lui. <button class="audio-btn" onclick="speak('Non vado d\'accordo con lui.')">🔊</button></td><td><span class="ipa">/non ˈva.do dakˈkɔr.do kon ˈlu.i/</span><br><span class="pronuncia-guia">(Non VÁ-do dak-CÓR-do con LÚ-i)</span></td><td>Eu não me dou bem com ele.</td></tr>
+    <tr><td>20. Vado dal dentista domani. <button class="audio-btn" onclick="speak('Vado dal dentista domani.')">🔊</button></td><td><span class="ipa">/ˈva.do dal denˈti.sta doˈma.ni/</span><br><span class="pronuncia-guia">(VÁ-do dal den-TÍS-ta do-MÁ-ni)</span></td><td>Vou ao dentista amanhã.</td></tr>
+    <tr><td>21. Perché non sei venuto alla festa ieri? <button class="audio-btn" onclick="speak('Perché non sei venuto alla festa ieri?')">🔊</button></td><td><span class="ipa">/perˈke non ˈsɛi veˈnu.to ˈal.la ˈfɛ.sta ˈjɛ.ri/</span><br><span class="pronuncia-guia">(Per-KÉ non séi ve-NÚ-to ÁL-la FÉS-ta IÉ-ri?)</span></td><td>Por que você não veio à festa ontem?</td></tr>
+    <tr><td>22. Non sono andato perché non stavo bene. <button class="audio-btn" onclick="speak('Non sono andato perché non stavo bene.')">🔊</button></td><td><span class="ipa">/non ˈso.no anˈda.to perˈke non ˈsta.vo ˈbɛ.ne/</span><br><span class="pronuncia-guia">(Non SÔ-no an-DÁ-to per-KÉ non STÁ-vo BÉ-ne)</span></td><td>Eu não fui porque não estava bem.</td></tr>
+    <tr><td>23. Vieni con noi a fare un viaggio? <button class="audio-btn" onclick="speak('Vieni con noi a fare un viaggio?')">🔊</button></td><td><span class="ipa">/ˈvjɛ.ni kon ˈnoi a ˈfa.re un ˈvjad.dʒo/</span><br><span class="pronuncia-guia">(VIÊ-ni con nói a FÁ-re un VIÁ-djo?)</span></td><td>Você vem conosco fazer uma viagem?</td></tr>
+    <tr><td>24. Da dove venite? <button class="audio-btn" onclick="speak('Da dove venite?')">🔊</button></td><td><span class="ipa">/da ˈdo.ve veˈni.te/</span><br><span class="pronuncia-guia">(Da DÔ-ve ve-NÍ-te?)</span></td><td>De onde vocês vêm?</td></tr>
+    <tr><td>25. Veniamo da una piccola città. <button class="audio-btn" onclick="speak('Veniamo da una piccola città.')">🔊</button></td><td><span class="ipa">/veˈnja.mo da ˈu.na ˈpik.ko.la tʃitˈta/</span><br><span class="pronuncia-guia">(Ve-NIÁ-mo da Ú-na PÍC-co-la tchi-TÁ)</span></td><td>Nós viemos de uma cidade pequena.</td></tr>
+    <tr><td>26. I bambini vanno a scuola in bicicletta. <button class="audio-btn" onclick="speak('I bambini vanno a scuola in bicicletta.')">🔊</button></td><td><span class="ipa">/i bamˈbi.ni ˈvan.no a ˈskwɔ.la in bi.tʃiˈklet.ta/</span><br><span class="pronuncia-guia">(I bam-BÍ-ni VÁN-no a SKUÔ-la in bi-tchi-CLÉT-ta)</span></td><td>As crianças vão para a escola de bicicleta.</td></tr>
+    <tr><td>27. Quando vieni a trovarmi? <button class="audio-btn" onclick="speak('Quando vieni a trovarmi?')">🔊</button></td><td><span class="ipa">/ˈkwan.do ˈvjɛ.ni a troˈvar.mi/</span><br><span class="pronuncia-guia">(QUÁN-do VIÊ-ni a tro-VÁR-mi?)</span></td><td>Quando você vem me visitar?</td></tr>
+    <tr><td>28. Vengo domani pomeriggio. <button class="audio-btn" onclick="speak('Vengo domani pomeriggio.')">🔊</button></td><td><span class="ipa">/ˈvɛŋ.ɡo doˈma.ni po.meˈrid.dʒo/</span><br><span class="pronuncia-guia">(VÊN-go do-MÁ-ni po-me-RÍ-djo)</span></td><td>Eu vou (venho) amanhã à tarde.</td></tr>
+    <tr><td>29. Come va? <button class="audio-btn" onclick="speak('Come va?')">🔊</button></td><td><span class="ipa">/ˈko.me va/</span><br><span class="pronuncia-guia">(CÔ-me vá?)</span></td><td>Como vai?</td></tr>
+    <tr><td>30. Va tutto bene, grazie. <button class="audio-btn" onclick="speak('Va tutto bene, grazie.')">🔊</button></td><td><span class="ipa">/va ˈtut.to ˈbɛ.ne ˈɡrat.tsje/</span><br><span class="pronuncia-guia">(Vá TÚT-to BÉ-ne, GRÁ-tsie)</span></td><td>Vai tudo bem, obrigado.</td></tr>
+    <tr><td>31. L'anno prossimo vado in Spagna. <button class="audio-btn" onclick="speak('L\'anno prossimo vado in Spagna.')">🔊</button></td><td><span class="ipa">/ˈlan.no ˈprɔs.si.mo ˈva.do in ˈspaɲ.ɲa/</span><br><span class="pronuncia-guia">(LÁN-no PRÓS-si-mo VÁ-do in SPÁ-nha)</span></td><td>No próximo ano eu vou para a Espanha.</td></tr>
+    <tr><td>32. Da quanto tempo sei in Italia? <button class="audio-btn" onclick="speak('Da quanto tempo sei in Italia?')">🔊</button></td><td><span class="ipa">/da ˈkwan.to ˈtɛm.po ˈsɛi in iˈta.lja/</span><br><span class="pronuncia-guia">(Da QUÁN-to TÊM-po séi in i-TÁ-lia?)</span></td><td>Há quanto tempo você está na Itália?</td></tr>
+    <tr><td>33. Vado in palestra tre volte alla settimana. <button class="audio-btn" onclick="speak('Vado in palestra tre volte alla settimana.')">🔊</button></td><td><span class="ipa">/ˈva.do in paˈlɛ.stra tre ˈvɔl.te ˈal.la set.tiˈma.na/</span><br><span class="pronuncia-guia">(VÁ-do in pa-LÉS-tra tré VÓL-te ÁL-la set-ti-MÁ-na)</span></td><td>Vou à academia três vezes por semana.</td></tr>
+    <tr><td>34. Vengono sempre in ritardo. <button class="audio-btn" onclick="speak('Vengono sempre in ritardo.')">🔊</button></td><td><span class="ipa">/ˈvɛŋ.ɡo.no ˈsɛm.pre in riˈtar.do/</span><br><span class="pronuncia-guia">(VÊN-go-no SÊM-pre in ri-TÁR-do)</span></td><td>Eles sempre chegam (vêm) atrasados.</td></tr>
+    <tr><td>35. Devo andare in banca. <button class="audio-btn" onclick="speak('Devo andare in banca.')">🔊</button></td><td><span class="ipa">/ˈde.vo anˈda.re in ˈbaŋ.ka/</span><br><span class="pronuncia-guia">(DÊ-vo an-DÁ-re in BÁN-ca)</span></td><td>Eu tenho que ir ao banco.</td></tr>
+    <tr><td>36. Vuoi venire in pizzeria con noi? <button class="audio-btn" onclick="speak('Vuoi venire in pizzeria con noi?')">🔊</button></td><td><span class="ipa">/ˈvwɔi veˈni.re in pit.tseˈri.a kon ˈnoi/</span><br><span class="pronuncia-guia">(VUÓI ve-NÍ-re in pi-tse-RÍ-a con nói?)</span></td><td>Você quer vir à pizzaria conosco?</td></tr>
+    <tr><td>37. Andiamo a fare la spesa. <button class="audio-btn" onclick="speak('Andiamo a fare la spesa.')">🔊</button></td><td><span class="ipa">/anˈdja.mo a ˈfa.re la ˈspe.za/</span><br><span class="pronuncia-guia">(An-DIÁ-mo a FÁ-re la SPÊ-za)</span></td><td>Vamos fazer as compras.</td></tr>
+    <tr><td>38. Da chi vai stasera? <button class="audio-btn" onclick="speak('Da chi vai stasera?')">🔊</button></td><td><span class="ipa">/da ˈki ˈvai staˈse.ra/</span><br><span class="pronuncia-guia">(Da qui vái sta-SÊ-ra?)</span></td><td>À casa de quem você vai esta noite?</td></tr>
+    <tr><td>39. Vado dai miei genitori. <button class="audio-btn" onclick="speak('Vado dai miei genitori.')">🔊</button></td><td><span class="ipa">/ˈva.do dai ˈmjɛ.i dʒe.niˈto.ri/</span><br><span class="pronuncia-guia">(VÁ-do dái miêi dje-ni-TÔ-ri)</span></td><td>Vou à casa dos meus pais.</td></tr>
+    <tr><td>40. I turisti vanno a vedere il Colosseo. <button class="audio-btn" onclick="speak('I turisti vanno a vedere il Colosseo.')">🔊</button></td><td><span class="ipa">/i tuˈri.sti ˈvan.no a veˈde.re il ko.losˈsɛ.o/</span><br><span class="pronuncia-guia">(I tu-RÍS-ti VÁN-no a ve-DÊ-re il co-los-SÉ-o)</span></td><td>Os turistas vão ver o Coliseu.</td></tr>
+    <tr><td>41. Vieni spesso in questo bar? <button class="audio-btn" onclick="speak('Vieni spesso in questo bar?')">🔊</button></td><td><span class="ipa">/ˈvjɛ.ni ˈspes.so in ˈkwe.sto ˈbar/</span><br><span class="pronuncia-guia">(VIÊ-ni SPÉS-so in QUÊS-to bar?)</span></td><td>Você vem frequentemente a este bar?</td></tr>
+    <tr><td>42. No, è la prima volta che vengo qui. <button class="audio-btn" onclick="speak('No, è la prima volta che vengo qui.')">🔊</button></td><td><span class="ipa">/ˈnɔ ɛ la ˈpri.ma ˈvɔl.ta ke ˈvɛŋ.ɡo kwi/</span><br><span class="pronuncia-guia">(Nó, é la PRÍ-ma VÓL-ta ke VÊN-go cuí)</span></td><td>Não, é a primeira vez que venho aqui.</td></tr>
+    <tr><td>43. Va' a dormire, è tardi! <button class="audio-btn" onclick="speak('Va\' a dormire, è tardi!')">🔊</button></td><td><span class="ipa">/va a dorˈmi.re ɛ ˈtar.di/</span><br><span class="pronuncia-guia">(Vá a dor-MÍ-re, é TÁR-di!)</span></td><td>Vá dormir, está tarde!</td></tr>
+    <tr><td>44. Da grande voglio andare sulla Luna. <button class="audio-btn" onclick="speak('Da grande voglio andare sulla Luna.')">🔊</button></td><td><span class="ipa">/da ˈɡran.de ˈvɔʎ.ʎo anˈda.re ˈsul.la ˈlu.na/</span><br><span class="pronuncia-guia">(Da GRÁN-de VÓ-lho an-DÁ-re SÚL-la LÚ-na)</span></td><td>Quando eu crescer, quero ir à Lua.</td></tr>
+    <tr><td>45. L'autobus non viene mai in orario. <button class="audio-btn" onclick="speak('L\'autobus non viene mai in orario.')">🔊</button></td><td><span class="ipa">/ˈlau.to.bus non ˈvjɛ.ne ˈmai in oˈra.rjo/</span><br><span class="pronuncia-guia">(LÁU-to-bus non VIÊ-ne MÁI in o-RÁ-rio)</span></td><td>O ônibus nunca chega (vem) no horário.</td></tr>
+    <tr><td>46. Come andiamo? In macchina o in treno? <button class="audio-btn" onclick="speak('Come andiamo? In macchina o in treno?')">🔊</button></td><td><span class="ipa">/ˈko.me anˈdja.mo in ˈmak.ki.na o in ˈtrɛ.no/</span><br><span class="pronuncia-guia">(CÔ-me an-DIÁ-mo? In MÁK-ki-na o in TRÉ-no?)</span></td><td>Como vamos? De carro ou de trem?</td></tr>
+    <tr><td>47. Vado a trovare i miei amici. <button class="audio-btn" onclick="speak('Vado a trovare i miei amici.')">🔊</button></td><td><span class="ipa">/ˈva.do a troˈva.re i ˈmjɛ.i aˈmi.tʃi/</span><br><span class="pronuncia-guia">(VÁ-do a tro-VÁ-re i miêi a-MÍ-tchi)</span></td><td>Vou visitar meus amigos.</td></tr>
+    <tr><td>48. Maria viene sempre con la sua bicicletta. <button class="audio-btn" onclick="speak('Maria viene sempre con la sua bicicletta.')">🔊</button></td><td><span class="ipa">/maˈri.a ˈvjɛ.ne ˈsɛm.pre kon la ˈsu.a bi.tʃiˈklet.ta/</span><br><span class="pronuncia-guia">(Ma-RÍ-a VIÊ-ne SÊM-pre con la SÚ-a bi-tchi-CLÉT-ta)</span></td><td>Maria sempre vem com sua bicicleta.</td></tr>
+    <tr><td>49. L'aereo da Lisbona è in arrivo. <button class="audio-btn" onclick="speak('L\'aereo da Lisbona è in arrivo.')">🔊</button></td><td><span class="ipa">/laˈɛ.re.o da liˈzbo.na ɛ in arˈri.vo/</span><br><span class="pronuncia-guia">(La-É-re-o da liz-BÔ-na é in ar-RÍ-vo)</span></td><td>O avião de Lisboa está chegando.</td></tr>
+    <tr><td>50. Andiamo, è tardi! <button class="audio-btn" onclick="speak('Andiamo, è tardi!')">🔊</button></td><td><span class="ipa">/anˈdja.mo ɛ ˈtar.di/</span><br><span class="pronuncia-guia">(An-DIÁ-mo, é TÁR-di!)</span></td><td>Vamos, está tarde!</td></tr>
+</table>
+
+<!-- Texto para Análise -->
+<h2>5. Texto para Análise: Convalidare il Biglietto</h2>
+<p><strong>Leitura em Italiano:</strong></p>
+<p>
+Una delle prime lezioni che un turista impara in Italia, spesso nel modo più difficile, riguarda l'importanza di "convalidare" il biglietto. Sui mezzi di trasporto pubblico come autobus, tram e treni regionali, non basta comprare il biglietto. È obbligatorio, una volta a bordo, inserirlo in una piccola macchinetta obliteratrice, di solito gialla o arancione, che stampa la data e l'ora. Questo atto si chiama "convalidare". Un biglietto non convalidato è come non avere un biglietto. I controllori passano frequentemente e le multe per chi non ha il biglietto o non lo ha convalidato sono molto salate. Questa regola esiste perché molti biglietti non hanno una data specifica e possono essere usati in qualsiasi giorno. La convalida attiva il biglietto per un certo periodo di tempo, per esempio 90 minuti. Ricordarsi di convalidare è fondamentale per viaggiare tranquilli ed evitare problemi.
+</p>
+<p><strong>Pergunta:</strong> O que significa "convalidare il biglietto" e por que é importante?</p>
+<ol type="A">
+  <li>Significa comprar a passagem com antecedência para garantir um assento.</li>
+  <li>Significa mostrar a passagem ao motorista ao entrar no ônibus.</li>
+  <li>Significa validar a passagem em uma máquina a bordo para registrar o início de seu uso e evitar multas.</li>
+</ol>
+<p><strong>Gabarito:</strong> <span class="gabarito-oculto">Resposta correta: C</span></p>
+
+<!-- Exercícios -->
+<h2>6. Exercícios de Fixação 📝</h2>
+<div class="secao-exercicios">
+  <h4>Exercícios</h4>
+  <ol class="exercise-list">
+    <li>Escolha o verbo correto: "Stai venendo alla festa? Sì, (vado/vengo) subito!" -> <span class="gabarito-oculto">vengo</span></li>
+    <li>Complete com a preposição correta: "Mio fratello abita ____ Germania." -> <span class="gabarito-oculto">in</span></li>
+    <li>Escolha o verbo correto: "Domani (andiamo/veniamo) al mare. Vuoi venire con noi?" -> <span class="gabarito-oculto">andiamo</span></li>
+    <li>Complete com a preposição correta: "Vado ____ letto, sono stanco." -> <span class="gabarito-oculto">a</span></li>
+    <li>Traduza para o italiano: "Eles vêm do Canadá." -> <span class="gabarito-oculto">Loro vengono dal Canada.</span></li>
+    <li>Complete com a preposição correta: "Stasera ceniamo ____ nonni." -> <span class="gabarito-oculto">dai</span></li>
+    <li>Escolha o verbo correto: "Ciao, come (vai/vieni)?" -> <span class="gabarito-oculto">vai</span></li>
+    <li>Traduza para o italiano: "Vou para a cama, estou cansado." -> <span class="gabarito-oculto">Vado a letto, sono stanco.</span></li>
+    <li>Complete com a preposição correta: "Andiamo ____ pizzeria stasera?" -> <span class="gabarito-oculto">in</span></li>
+    <li>Escolha o verbo correto: "Perché non (vai/vieni) a trovarmi qualche volta?" -> <span class="gabarito-oculto">vieni</span></li>
+  </ol>
+</div>
+
+<!-- Pronúncia -->
+<h2>8. Pronúncia e Repetição 🔉</h2>
+<div class="nota-dica">
+  <h4>Dica de Pronúncia: O Som do `GLI`</h4>
+  <p>O som do grupo de letras `GLI` é um dos mais característicos do italiano e pode ser um desafio no início. A boa notícia é que ele é muito parecido com o nosso "LH" em português.</p>
+  <p>Para pronunciá-lo corretamente, a ponta da língua deve tocar a parte de trás dos dentes superiores, enquanto o meio da língua se eleva para tocar o céu da boca (palato), deixando o ar sair pelas laterais.</p>
+  <ul>
+    <li>Exemplos: Fi<strong>gli</strong>o (FÍ-lho), Fami<strong>gli</strong>a (Fa-MÍ-lha), Bi<strong>gli</strong>etto (Bi-LHÉT-to), A<strong>gli</strong>o (Á-lho - alho), Vo<strong>gli</strong>o (VÓ-lho - eu quero).</li>
+  </ul>
+  <p><strong>Atenção:</strong> A palavra <em>glicine</em> (glicínia) ou nomes como <em>Glicerio</em> são exceções raras onde o som é de "gli", como em "glicose". Mas em 99% dos casos, `GLI` = "LH".</p>
+</div>
+
+<!-- Expressões culturais -->
+<h2>9. Expressões Culturais 🇮🇹</h2>
+<div class="bloco-cultural">
+  <h4>"Paese che vai, usanza che trovi"</h4>
+  <p>Este é um dos provérbios italianos mais sábios e úteis para qualquer viajante. Literalmente, significa "País que você vai, costume que você encontra". É o equivalente exato do nosso "Em Roma, faça como os romanos". A expressão nos lembra que cada lugar tem suas próprias tradições, regras sociais e costumes, e que é nosso dever, como visitantes, observar, respeitar e nos adaptar a eles. É um convite à abertura mental e à curiosidade, e uma ótima justificativa para provar aquela comida estranha ou participar daquela festa local. Lembrar-se deste ditado tornará suas viagens pela Itália (e pelo mundo) muito mais ricas e respeitosas.</p>
+</div>
+
+<!-- Resumo -->
+<h2>10. Resumo da Aula 📑</h2>
+<ul>
+  <li>O vocabulário dos <strong>meios de transporte</strong> é essencial para se locomover.</li>
+  <li><strong>Andare</strong> indica movimento para um lugar distante do falante e do ouvinte.</li>
+  <li><strong>Venire</strong> indica movimento em direção ao falante ou ao ouvinte.</li>
+  <li>As preposições <strong>a, in, da</strong> são cruciais: <strong>a</strong> para cidades, <strong>in</strong> para países e transportes genéricos, <strong>da</strong> para origem e pessoas.</li>
+</ul>
+
+<!-- Desafio -->
+<h2>11. Desafio da Aula 🚀</h2>
+<p>Escreva um pequeno plano para o seu fim de semana em 3 frases. Na primeira, diga para onde você vai. Na segunda, diga de onde você vem para chegar lá. Na terceira, convide um amigo para ir (vir) com você. Use os verbos `andare`, `venire` e as preposições que aprendeu. Exemplo: <em>"Sabato vado a Firenze. Vengo da Bologna in treno. Vieni con me?"</em>. <em>In bocca al lupo!</em></p>
+
+</body>
+</html>
